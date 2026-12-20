@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: E-commerce Platform
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/maitra_store
+    username: postgres
+    password: YOUR_DB_PASSWORD
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: YOUR_REDIS_PASSWORD
+      repositories:
+        enabled: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: YOUR_EMAIL@gmail.com
+    password: YOUR_APP_PASSWORD
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /maitraStore
+
+security:
+  jwt:
+    secret-key: YOUR_BASE64_256_BIT_SECRET_KEY
+    expiration-ms: 28800000
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  swagger:
+    enabled: ${SWAGGER_ENABLED:false}
+  orders:
+    pending-timeout-minutes: ${ORDER_PENDING_TIMEOUT_MINUTES:10}
+
+razorpay:
+  key-id: YOUR_RAZORPAY_TEST_KEY_ID
+  key-secret: YOUR_RAZORPAY_TEST_KEY_SECRET
+
+app:
+  cors:
+    allowed-origins: http://localhost:3000
+  swagger:
+    enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    com.DhrubaStudio.E_commercePlatform: DEBUG
+    org.springframework.security: TRACE
+    org.springframework.security.web: TRACE
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
