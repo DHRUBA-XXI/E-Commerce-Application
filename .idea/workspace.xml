@@ -4,139 +4,39 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0119e7c6-b325-43fb-b078-6708e8b1d513" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/mvnw" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/mvnw.cmd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/ECommercePlatformApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/cart/Cart.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/cart/CartController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/cart/CartItem.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/cart/CartRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/cart/CartService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/cart/dto/CartItemDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/cart/dto/CartResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/common/dto/PagedResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/exception/ErrorResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/exception/ResourceNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/Category.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/CategoryRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/InventoryController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/InventoryService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/Product.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/ProductRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/dto/CategoryRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/dto/CategoryResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/dto/ProductRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/inventory/dto/ProductResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/notifications/EmailService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/Order.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/OrderController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/OrderItem.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/OrderRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/OrderScheduler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/OrderService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/RazorpayConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/dto/CheckoutResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/dto/OrderItemResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/dto/OrderResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/dto/OrderStatusUpdateRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/dto/PaymentVerificationDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/security/CustomUserDetailsService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/security/JwtFilter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/security/JwtUtilities.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/security/SpringSecurity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/AuthController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/CustomerProfile.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/UserController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/UserRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/UserService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/dto/AuthResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/dto/CurrentUserResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/dto/LoginRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/dto/ProfileUpdateRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/dto/RegisterRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/user/dto/UserResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/resources/application-dev.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/resources/application.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/resources/templates/application-dev.yml.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/src/test/java/com/DhrubaStudio/E_commercePlatform/ECommercePlatformApplicationTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/application-dev.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/application.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/ECommercePlatformApplication.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/cart/Cart.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/cart/CartController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/cart/CartItem.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/cart/CartRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/cart/CartService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/cart/dto/CartItemDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/cart/dto/CartResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/common/dto/PagedResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/exception/ErrorResponse.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/exception/GlobalExceptionHandler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/exception/ResourceNotFoundException.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/Category.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/CategoryRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/InventoryController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/InventoryService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/Product.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/ProductRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/dto/CategoryRequestDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/dto/CategoryResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/dto/ProductRequestDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/inventory/dto/ProductResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/notifications/EmailService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/Order$OrderStatus.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/Order.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderItem.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderScheduler.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderService$1.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/RazorpayConfig.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/dto/CheckoutResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/dto/OrderItemResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/dto/OrderResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/dto/OrderStatusUpdateRequestDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/dto/PaymentVerificationDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/security/CustomUserDetailsService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/security/JwtFilter.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/security/JwtUtilities.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/security/SpringSecurity.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/AuthController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/CustomerProfile.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/User$Role.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/User.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/UserController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/UserRepository$AuthUserProjection.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/UserRepository.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/UserService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/dto/AuthResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/dto/CurrentUserResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/dto/LoginRequestDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/dto/ProfileUpdateRequestDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/dto/RegisterRequestDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/user/dto/UserResponseDTO.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/BACKEND/target/classes/templates/application-dev.yml.example" afterDir="false" />
+    <list default="true" id="0119e7c6-b325-43fb-b078-6708e8b1d513" name="Changes" comment="Major overhaul">
+      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/exception/LatePaymentException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/RazorpayWebhookController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/RazorpayWebhookService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/notifications/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/notifications/EmailService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/Order.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/OrderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/OrderService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/dto/OrderResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/order/dto/OrderResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/security/SpringSecurity.java" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/java/com/DhrubaStudio/E_commercePlatform/security/SpringSecurity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/resources/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/resources/application-dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/src/main/resources/templates/application-dev.yml.example" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/src/main/resources/templates/application-dev.yml.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/application-dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/Order.class" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/Order.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderService$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderService$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderService.class" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/OrderService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/dto/OrderResponseDTO.class" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/order/dto/OrderResponseDTO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/security/SpringSecurity.class" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/com/DhrubaStudio/E_commercePlatform/security/SpringSecurity.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BACKEND/target/classes/templates/application-dev.yml.example" beforeDir="false" afterPath="$PROJECT_DIR$/BACKEND/target/classes/templates/application-dev.yml.example" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -162,61 +62,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.474035165616666E-31" />
-      <entry key="MS500" value="6.924213064116437E-7" />
-      <entry key="S2" value="0.038871009902272824" />
-      <entry key="S5" value="0.40109421160969805" />
-      <entry key="S10" value="0.8908597387619102" />
-      <entry key="S30" value="1.5321177103984147" />
-      <entry key="S60" value="2.0256998218261173" />
-      <entry key="M2" value="4.073172463252293" />
-      <entry key="M5" value="10.43328607945018" />
-      <entry key="M10" value="15.562308555395939" />
-      <entry key="M15" value="17.919053953922248" />
-      <entry key="M30" value="20.704312866750026" />
-      <entry key="H1" value="22.28263450009184" />
-      <entry key="H2" value="23.123164072463048" />
-      <entry key="H4" value="23.55694328043011" />
-      <entry key="D1" value="23.92550422824285" />
-      <entry key="W1" value="23.98934164051554" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000013258754" />
-      <entry key="S10" value="1.0000389583753144" />
-      <entry key="S30" value="1.0499707800426685" />
-      <entry key="S60" value="1.3945611032426302" />
-      <entry key="M2" value="2.302798541774316" />
-      <entry key="M5" value="3.86592770020075" />
-      <entry key="M10" value="4.773969549394891" />
-      <entry key="M15" value="5.142214191541967" />
-      <entry key="M30" value="5.549434593125081" />
-      <entry key="H1" value="5.769006916129796" />
-      <entry key="H2" value="5.883037547462716" />
-      <entry key="H4" value="5.941147390413812" />
-      <entry key="D1" value="5.990139228821145" />
-      <entry key="W1" value="5.998590039323157" />
+      <entry key="S2" value="1.0000000000000009" />
+      <entry key="S5" value="1.0000009937211742" />
+      <entry key="S10" value="1.0015277573365051" />
+      <entry key="S30" value="1.5317623806263274" />
+      <entry key="S60" value="3.6752702290743295" />
+      <entry key="M2" value="7.094575318101597" />
+      <entry key="M5" value="11.138176379496434" />
+      <entry key="M10" value="14.43951022345273" />
+      <entry key="M15" value="17.444471879603473" />
+      <entry key="M30" value="23.924835896569615" />
+      <entry key="H1" value="29.854047726518417" />
+      <entry key="H2" value="33.92849580391306" />
+      <entry key="H4" value="36.32500686264226" />
+      <entry key="D1" value="38.5334475173502" />
+      <entry key="W1" value="38.93282315880017" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="8.994681996377055E-298" />
+      <entry key="S5" value="1.5191278512159172E-119" />
+      <entry key="S10" value="3.8977509117607857E-60" />
+      <entry key="S30" value="1.652378748075332E-20" />
+      <entry key="S60" value="1.749458890018629E-10" />
+      <entry key="M2" value="2.5792238892766795E-5" />
+      <entry key="M5" value="0.04045264902166478" />
+      <entry key="M10" value="0.48834445851057867" />
+      <entry key="M15" value="1.1247290407087178" />
+      <entry key="M30" value="2.5953600193901822" />
+      <entry key="H1" value="3.945258790575316" />
+      <entry key="H2" value="4.865067144392292" />
+      <entry key="H4" value="5.40273835333718" />
+      <entry key="D1" value="5.896045844029566" />
+      <entry key="W1" value="5.985037653463142" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.950974022412249E-4" />
-      <entry key="MS500" value="0.21824206393118084" />
-      <entry key="S2" value="0.70693051810466" />
-      <entry key="S5" value="1.1698174563527282" />
-      <entry key="S10" value="1.7028829188988217" />
-      <entry key="S30" value="2.4834098053145803" />
-      <entry key="S60" value="3.3590379255700786" />
-      <entry key="M2" value="6.33584474597709" />
-      <entry key="M5" value="14.277201191019312" />
-      <entry key="M10" value="20.3235662189488" />
-      <entry key="M15" value="23.052333150611602" />
-      <entry key="M30" value="26.249025423132466" />
-      <entry key="H1" value="28.049211762759104" />
-      <entry key="H2" value="29.004968967995897" />
-      <entry key="H4" value="29.497469802545083" />
-      <entry key="D1" value="29.915539340701564" />
-      <entry key="W1" value="29.987916790342677" />
+      <entry key="MS100" value="0.9460576467255959" />
+      <entry key="MS500" value="0.9889709163809315" />
+      <entry key="S2" value="0.9972312513520704" />
+      <entry key="S5" value="0.9988925707222353" />
+      <entry key="S10" value="1.0009710438883663" />
+      <entry key="S30" value="1.5312175321684685" />
+      <entry key="S60" value="3.6742564577092764" />
+      <entry key="M2" value="7.09350342003381" />
+      <entry key="M5" value="11.177689075364714" />
+      <entry key="M10" value="14.92613712314165" />
+      <entry key="M15" value="18.56695298318845" />
+      <entry key="M30" value="26.51783250972963" />
+      <entry key="H1" value="33.797565310876216" />
+      <entry key="H2" value="38.792503225514174" />
+      <entry key="H4" value="41.72716029419397" />
+      <entry key="D1" value="44.42938747476422" />
+      <entry key="W1" value="44.917845469402806" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -224,6 +124,9 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3Nk1fcMjwQmA5FjK8vD1vYTmFJY" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -235,7 +138,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;Spring Boot.E-Commerce Backend.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/E-Commerce Application&quot;,
@@ -287,5 +190,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Major overhaul" />
+    <option name="LAST_COMMIT_MESSAGE" value="Major overhaul" />
   </component>
 </project>

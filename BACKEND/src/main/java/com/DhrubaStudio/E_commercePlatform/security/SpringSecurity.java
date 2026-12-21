@@ -76,6 +76,7 @@ public class SpringSecurity {
                     }
                     request
                             .requestMatchers("/users/register", "/users/login").permitAll()
+                            .requestMatchers(HttpMethod.POST, "/webhooks/razorpay").permitAll()
                             .requestMatchers(HttpMethod.GET, "/inventory/products/**", "/inventory/categories/**").permitAll()
 
                             .requestMatchers("/inventory/admin/**").hasRole("ADMINISTRATOR")

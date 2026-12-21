@@ -25,10 +25,10 @@ public class EmailService {
 
     @Async
     public void sendOrderConfirmationMail(String toEmail, Long orderId, BigDecimal totalAmount, String shippingAddress) {
-        if(toEmail.isBlank()) {
-            throw new IllegalStateException("Customer email can not be empty.");
+        if (toEmail == null || toEmail.isBlank()) {
+            log.warn("Skipping order confirmation email for Order ID #{}: recipient email is blank.", orderId);
+            return;
         }
-
         try {
             SimpleMailMessage message = new SimpleMailMessage();
 
@@ -47,4 +47,5 @@ public class EmailService {
             log.error("Exception occurred while sending Order confirmation email for Order ID-{} : ", orderId, e);
         }
     }
+
 }

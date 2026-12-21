@@ -43,26 +43,22 @@ server:
 
 security:
   jwt:
-    secret-key: YOUR_BASE64_256_BIT_SECRET_KEY
+    secret-key: YOUR_MIN_32_CHAR_UTF8_JWT_SECRET_KEY
     expiration-ms: 28800000
 
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
   swagger:
-    enabled: ${SWAGGER_ENABLED:false}
+    enabled: true
   orders:
     pending-timeout-minutes: ${ORDER_PENDING_TIMEOUT_MINUTES:10}
 
 razorpay:
   key-id: YOUR_RAZORPAY_TEST_KEY_ID
   key-secret: YOUR_RAZORPAY_TEST_KEY_SECRET
+  webhook-secret: YOUR_RAZORPAY_WEBHOOK_SECRET
 
-app:
-  cors:
-    allowed-origins: http://localhost:3000
-  swagger:
-    enabled: true
 
 springdoc:
   api-docs:

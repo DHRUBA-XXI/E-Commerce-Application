@@ -71,6 +71,10 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems = new ArrayList<>();
 
+    @Column(name = "refund_required", nullable = false, columnDefinition = "boolean default false")
+    private boolean refundRequired = false;
+
+
     public Order() {}
 
     public Order(User user, Instant orderDate, BigDecimal totalAmount,
@@ -122,4 +126,7 @@ public class Order {
     public void setOrderItems(List<OrderItem> orderItems) {
         this.orderItems = (orderItems == null) ? new ArrayList<>() : orderItems;
     }
+
+    public boolean isRefundRequired() { return refundRequired; }
+    public void setRefundRequired(boolean refundRequired) { this.refundRequired = refundRequired; }
 }

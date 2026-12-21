@@ -15,6 +15,7 @@ public class OrderResponseDTO {
     private List<OrderItemResponseDTO> items;
     private String razorpayOrderId;
     private String razorpayPaymentId;
+    private boolean refundRequired;
 
     public OrderResponseDTO() {}
 
@@ -53,4 +54,7 @@ public class OrderResponseDTO {
 
     public String getRazorpayPaymentId() { return razorpayPaymentId; }
     public void setRazorpayPaymentId(String razorpayPaymentId) { this.razorpayPaymentId = razorpayPaymentId; }
+
+    public boolean isRefundRequired() { return refundRequired; }
+    public void setRefundRequired(boolean refundRequired) { this.refundRequired = refundRequired; }
 }

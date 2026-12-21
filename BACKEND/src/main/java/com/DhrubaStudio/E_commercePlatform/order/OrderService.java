@@ -14,18 +14,20 @@ import com.DhrubaStudio.E_commercePlatform.order.dto.OrderResponseDTO;
 import com.DhrubaStudio.E_commercePlatform.order.dto.PaymentVerificationDTO;
 import com.DhrubaStudio.E_commercePlatform.user.User;
 import com.DhrubaStudio.E_commercePlatform.user.UserRepository;
+import com.DhrubaStudio.E_commercePlatform.exception.LatePaymentException;
+
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
 import com.razorpay.Utils;
 import lombok.extern.slf4j.Slf4j;
 import org.json.JSONObject;
+import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
@@ -60,6 +62,15 @@ public class OrderService {
             Order.OrderStatus.DELIVERED, Set.of(),
             Order.OrderStatus.CANCELLED, Set.of()
     );
+
+    enum WebhookOutcome {
+        CONFIRMED,
+        ALREADY_PROCESSED,
+        LATE_PAYMENT_FLAGGED,
+        AMOUNT_MISMATCH_FLAGGED,
+        ORDER_NOT_FOUND
+    }
+
 
     public OrderService(UserRepository userRepository,
                         ProductRepository productRepository,
@@ -231,7 +242,7 @@ public class OrderService {
         return finalizedOrder;
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = LatePaymentException.class)
     public OrderResponseDTO verifyRazorpayPayment(PaymentVerificationDTO request, String requesterEmail) {
         if (request == null || isBlank(request.getRazorpayOrderId())
                 || isBlank(request.getRazorpayPaymentId()) || isBlank(request.getRazorpaySignature())) {
@@ -277,11 +288,14 @@ public class OrderService {
             throw new AccessDeniedException("You do not have permission to verify this payment.");
         }
 
+        if (order.getStatus() == null) {
+            throw new IllegalStateException("Order ID " + order.getId() + " has no current status.");
+        }
+
         if (order.getStatus() == Order.OrderStatus.CANCELLED) {
-            log.error("LATE PAYMENT RECEIVED for cancelled Order ID {} (Razorpay Payment ID: {}). Refund required!",
-                    order.getId(), razorpayPaymentId);
-            throw new IllegalStateException(
-                    "Order expired before payment confirmation. Your payment will be refunded.");
+            recordLatePayment(order, razorpayPaymentId);
+            throw new LatePaymentException(
+                    "Order expired before payment confirmation. Your payment has been recorded and will be refunded.");
         }
 
         if (order.getStatus() != Order.OrderStatus.PENDING) {
@@ -290,43 +304,58 @@ public class OrderService {
             return toOrderResponseDTO(order);
         }
 
-        order.setStatus(Order.OrderStatus.PROCESSING);
-        order.setRazorpayPaymentId(razorpayPaymentId);
-        orderRepository.save(order);
+        confirmOrderPayment(order, razorpayPaymentId, ownerEmail);
+        return toOrderResponseDTO(order);
+    }
 
-        final Long confirmedOrderId = order.getId();
-        final BigDecimal confirmedTotal = order.getTotalAmount();
-        final String confirmedAddress = order.getShippingAddress();
-
-        Runnable postCommitActions = () -> {
-            try {
-                cartService.clearCart(ownerEmail);
-            } catch (Exception e) {
-                log.error("Payment confirmed for Order ID {}, but failed to clear Redis cart for {}.",
-                        confirmedOrderId, ownerEmail, e);
-            }
-            try {
-                emailService.sendOrderConfirmationMail(
-                        ownerEmail, confirmedOrderId, confirmedTotal, confirmedAddress);
-            } catch (Exception e) {
-                log.error("Payment confirmed for Order ID {}, but failed to dispatch confirmation email to {}.",
-                        confirmedOrderId, ownerEmail, e);
-            }
-        };
-
-        if (TransactionSynchronizationManager.isSynchronizationActive()) {
-            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-                @Override
-                public void afterCommit() {
-                    postCommitActions.run();
-                }
-            });
-        } else {
-            postCommitActions.run();
+    @Transactional
+    WebhookOutcome handleRazorpayPaymentCaptured(String razorpayOrderId,
+                                                 String razorpayPaymentId,
+                                                 Long paidAmountInPaise,
+                                                 String currency) {
+        if (isBlank(razorpayOrderId) || isBlank(razorpayPaymentId)) {
+            throw new IllegalArgumentException("Webhook payload is missing Razorpay order ID or payment ID.");
         }
 
-        log.info("Payment verified for local Order ID: {}. Post-commit cart cleanup & email scheduled.", confirmedOrderId);
-        return toOrderResponseDTO(order);
+        Order order = orderRepository.findByRazorpayOrderId(razorpayOrderId).orElse(null);
+        if (order == null) {
+            log.warn("Ignoring Razorpay webhook for unknown Razorpay Order ID: {} (Payment ID: {})",
+                    razorpayOrderId, razorpayPaymentId);
+            return WebhookOutcome.ORDER_NOT_FOUND;
+        }
+
+        if (order.getStatus() == null) {
+            throw new IllegalStateException("Order ID " + order.getId() + " has no current status.");
+        }
+
+        if (order.getStatus() == Order.OrderStatus.CANCELLED) {
+            recordLatePayment(order, razorpayPaymentId);
+            return WebhookOutcome.LATE_PAYMENT_FLAGGED;
+        }
+
+        if (order.getStatus() != Order.OrderStatus.PENDING) {
+            log.info("Webhook idempotent skip: Order ID {} already in status {} (existing payment: {}, incoming: {}).",
+                    order.getId(), order.getStatus(), order.getRazorpayPaymentId(), razorpayPaymentId);
+            return WebhookOutcome.ALREADY_PROCESSED;
+        }
+
+        long expectedPaise = CheckoutResponseDTO.toPaise(order.getTotalAmount());
+        boolean amountMismatch = paidAmountInPaise != null && paidAmountInPaise != expectedPaise;
+        boolean currencyMismatch = !isBlank(currency) && !"INR".equalsIgnoreCase(currency.trim());
+        if (amountMismatch || currencyMismatch) {
+            log.error("PAYMENT MISMATCH on webhook for Order ID {} (Razorpay Payment {}): expected {} INR, received {} {}. Flagging for manual review!",
+                    order.getId(), razorpayPaymentId, expectedPaise, paidAmountInPaise, currency);
+            if (isBlank(order.getRazorpayPaymentId())) {
+                order.setRazorpayPaymentId(razorpayPaymentId);
+            }
+            order.setRefundRequired(true);
+            orderRepository.save(order);
+            return WebhookOutcome.AMOUNT_MISMATCH_FLAGGED;
+        }
+
+        String ownerEmail = requireOwnerEmail(order);
+        confirmOrderPayment(order, razorpayPaymentId, ownerEmail);
+        return WebhookOutcome.CONFIRMED;
     }
 
     @Transactional
@@ -541,6 +570,59 @@ public class OrderService {
         }
     }
 
+    private void confirmOrderPayment(Order order, String razorpayPaymentId, String ownerEmail) {
+        order.setStatus(Order.OrderStatus.PROCESSING);
+        order.setRazorpayPaymentId(razorpayPaymentId);
+        orderRepository.save(order);
+
+        final Long confirmedOrderId = order.getId();
+        final BigDecimal confirmedTotal = order.getTotalAmount();
+        final String confirmedAddress = order.getShippingAddress();
+
+        Runnable postCommitActions = () -> {
+            try {
+                cartService.clearCart(ownerEmail);
+            } catch (Exception e) {
+                log.error("Payment confirmed for Order ID {}, but failed to clear Redis cart for {}.",
+                        confirmedOrderId, ownerEmail, e);
+            }
+            try {
+                emailService.sendOrderConfirmationMail(
+                        ownerEmail, confirmedOrderId, confirmedTotal, confirmedAddress);
+            } catch (Exception e) {
+                log.error("Payment confirmed for Order ID {}, but failed to dispatch confirmation email to {}.",
+                        confirmedOrderId, ownerEmail, e);
+            }
+        };
+
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    postCommitActions.run();
+                }
+            });
+        } else {
+            postCommitActions.run();
+        }
+
+        log.info("Payment confirmed for local Order ID: {}. Post-commit cart cleanup & email scheduled.", confirmedOrderId);
+    }
+
+    private void recordLatePayment(Order order, String razorpayPaymentId) {
+        log.error("LATE PAYMENT RECEIVED for cancelled Order ID {} (Razorpay Order: {}, Razorpay Payment: {}). Flagging for refund!",
+                order.getId(), order.getRazorpayOrderId(), razorpayPaymentId);
+
+        if (isBlank(order.getRazorpayPaymentId())) {
+            order.setRazorpayPaymentId(razorpayPaymentId);
+        } else if (!order.getRazorpayPaymentId().equals(razorpayPaymentId)) {
+            log.error("Multiple late Razorpay Payment IDs seen for cancelled Order ID {}: existing={}, incoming={}",
+                    order.getId(), order.getRazorpayPaymentId(), razorpayPaymentId);
+        }
+        order.setRefundRequired(true);
+        orderRepository.save(order);
+    }
+
     private String requireOwnerEmail(Order order) {
         if (order.getUser() == null || isBlank(order.getUser().getEmail())) {
             throw new IllegalStateException("Order ID " + order.getId() + " is missing an associated owner email.");
@@ -590,6 +672,7 @@ public class OrderService {
         dto.setRazorpayOrderId(order.getRazorpayOrderId());
         dto.setRazorpayPaymentId(order.getRazorpayPaymentId());
         dto.setCustomerEmail(order.getUser() != null ? order.getUser().getEmail() : null);
+        dto.setRefundRequired(order.isRefundRequired());
         return dto;
     }
 
