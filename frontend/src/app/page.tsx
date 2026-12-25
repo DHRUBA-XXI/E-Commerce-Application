@@ -107,11 +107,8 @@ export default async function HomePage() {
             className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-950"
           >
             <p className="font-semibold">
-              Unable to load store inventory right now.
-            </p>
-            <p className="mt-1 text-amber-900">
-              Make sure the Spring Boot backend is running on{" "}
-              <code>localhost:8080/maitraStore</code> and refresh the page.
+              Oops! Sorry.. Unable to load store inventory right now.
+              This is an error from our end, please check with Us later.  
             </p>
           </div>
         </section>

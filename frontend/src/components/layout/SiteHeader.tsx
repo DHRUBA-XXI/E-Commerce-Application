@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -9,7 +10,6 @@ import {
   Package,
   ShieldCheck,
   ShoppingCart,
-  Store,
   User,
   X,
 } from "lucide-react";
@@ -45,12 +45,17 @@ export function SiteHeader() {
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-950"
+            aria-label="MaitraStore Home"
+            className="flex shrink-0 items-center rounded-md py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 text-white">
-              <Store className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span>MaitraStore</span>
+            <Image
+              src="/brand/maitrastore-navbar.png"
+              alt="MaitraStore"
+              width={220}
+              height={44}
+              priority
+              className="h-8 w-auto object-contain sm:h-9"
+            />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
